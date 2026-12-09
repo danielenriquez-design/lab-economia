@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB ECONOMÍA</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  color: #203047;
+}
+
+header {
+  background: #12345c;
+  color: white;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  font-size: 14px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 15px;
+}
+
+section {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 230px;
+  font-family: monospace;
+  background: #f8fafc;
+}
+
+button {
+  background: #176a54;
+  color: white;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.secondary {
+  background: #475569;
+}
+
+pre {
+  background: #172333;
+  color: #e2f5e9;
+  padding: 15px;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 14px;
+  min-height: 100px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 15px auto;
+}
+
+#status {
+  padding: 12px;
+  background: #e4edf7;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>LAB ECONOMÍA</h1>
+  <p>Laboratorio Virtual de Estadística y Econometría</p>
+  <p>Aprende, analiza e interpreta datos con R</p>
+</header>
+
+<main>
+
+<section>
+  <div id="status">
+    Cargando el motor estadístico R...
+  </div>
+</section>
+
+<section>
+  <h2>Ejercicios de práctica</h2>
+
+  <select id="examples">
+    <option value="">Selecciona un ejercicio</option>
+    <option value="descriptiva">Estadística descriptiva</option>
+    <option value="regresion">Regresión lineal simple</option>
+    <option value="multiple">Regresión lineal múltiple</option>
+    <option value="normalidad">Prueba de Shapiro-Wilk</option>
+    <option value="anova">Análisis ANOVA</option>
+    <option value="grafico">Gráfico de dispersión</option>
+    <option value="arima">Modelo ARIMA</option>
+  </select>
+</section>
+
+<section>
+  <h2>Editor de código R</h2>
+
+  <textarea id="code" spellcheck="false"
+    autocapitalize="off" autocomplete="off"># Bienvenido a LAB ECONOMÍA
+
+datos <- c(10, 15, 20, 25, 30)
+
+mean(datos)
+sd(datos)
+summary(datos)</textarea>
+
+  <button id="run" disabled>Ejecutar código R</button>
+
+  <button id="clear" class="secondary">
+    Limpiar resultados
+  </button>
+</section>
+
+<section>
+  <h2>Resultados del análisis</h2>
+  <pre id="output">Aquí aparecerán los resultados.</pre>
+
+  <button id="download" class="secondary">
+    Descargar resultados
+  </button>
+</section>
+
+<section>
+  <h2>Gráficos estadísticos</h2>
+  <div id="plots"></div>
+</section>
+
+</main>
+
+<footer>
+  LAB ECONOMÍA | Innovación educativa e inclusión digital
+  <br>
+  Versión experimental 1.0
+</footer>
+
+<script type="module">
+
+const code = document.getElementById("code");
+const output = document.getElementById("output");
+const status = document.getElementById("status");
+const plots = document.getElementById("plots");
+const run = document.getElementById("run");
+
+const examples = {
+
+descriptiva: `datos <- c(10, 15, 20, 25, 30)
+
+mean(datos)
+median(datos)
+sd(datos)
+var(datos)
+summary(datos)`,
+
+regresion: `data(mtcars)
+
+modelo <- lm(mpg ~ wt, data = mtcars)
+
+summary(modelo)`,
+
+multiple: `data(mtcars)
+
+modelo <- lm(mpg ~ wt + hp, data = mtcars)
+
+summary(modelo)`,
+
+normalidad: `modelo <- lm(mpg ~ wt, data = mtcars)
+
+shapiro.test(residuals(modelo))`,
+
+anova: `modelo <- aov(mpg ~ factor(cyl), data = mtcars)
+
+summary(modelo)`,
+
+grafico: `plot(mtcars$wt, mtcars$mpg,
+     main = "Peso y consumo",
+     xlab = "Peso",
+     ylab = "Millas por galon",
+     col = "steelblue",
+     pch = 19)
+
+abline(lm(mpg ~ wt, data = mtcars),
+       col = "red", lwd = 2)`,
+
+arima: `data(AirPassengers)
+
+modelo <- arima(log(AirPassengers),
+                order = c(1,1,1))
+
+print(modelo)
+
+plot(AirPassengers)`
+};
+
+document.getElementById("examples")
+.addEventListener("change", function() {
+  if (examples[this.value]) {
+    code.value = examples[this.value];
+  }
+});
+
+document.getElementById("clear").onclick = () => {
+  output.textContent = "";
+  plots.replaceChildren();
+};
+
+document.getElementById("download").onclick = () => {
+  const file = new Blob(
+    [code.value + "\n\nRESULTADOS\n\n" + output.textContent],
+    {type: "text/plain;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "resultados_lab_economia.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+try {
+
+  const { WebR } = await import(
+    "https://webr.r-wasm.org/latest/webr.mjs"
+  );
+
+  const webR = new WebR();
+
+  await webR.init();
+
+  const shelter = await new webR.Shelter();
+
+  status.textContent = "Motor R listo para trabajar.";
+  status.style.background = "#dcfce7";
+  run.disabled = false;
+
+  run.onclick = async () => {
+
+    run.disabled = true;
+    output.textContent = "Procesando...";
+    plots.replaceChildren();
+
+    try {
+
+      const result = await shelter.captureR(code.value, {
+        withAutoprint: true
+      });
+
+      output.textContent = result.output
+        .map(item => {
+          if (typeof item.data === "string") {
+            return item.data;
+          }
+          return item.data?.message || String(item.data);
+        })
+        .join("\n") || "Ejecución completada.";
+
+      for (const image of result.images) {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = image.width;
+        canvas.height = image.height;
+
+        canvas.getContext("2d").drawImage(image, 0, 0);
+
+        plots.appendChild(canvas);
+      }
+
+    } catch (error) {
+
+      output.textContent = "Error: " + error.message;
+
+    } finally {
+
+      try {
+        await shelter.purge();
+      } finally {
+        run.disabled = false;
+      }
+
+    }
+  };
+
+} catch (error) {
+
+  status.textContent =
+    "No se pudo iniciar R. Recarga la página y comprueba tu conexión.";
+
+  output.textContent = String(error);
+
+}
+
+</script>
+
+</body>
+</html>
