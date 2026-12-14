@@ -1,6 +1,6 @@
-const CACHE='lab-economia-shell-v52';
+const CACHE='lab-economia-shell-v53';
 const ROOT=new URL('./',self.location.href);
-const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','estilos.css?v=52','pwa.js?v=52','experiencia.js?v=52','motor.js?v=52','academico.js?v=52','ejercicios.js','guiado.js?v=52','datos.js?v=40','interpretacion.js','estadistica.js?v=40','transversal.js?v=40','series.js?v=40','panel.js?v=40','ejemplo_transversal.csv','ejemplo_series.csv','ejemplo_panel.csv'];
+const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','estilos.css?v=53','pwa.js?v=53','experiencia.js?v=53','centro.js?v=53','catalogo.json','motor.js?v=53','academico.js?v=53','ejercicios.js','guiado.js?v=53','datos.js?v=53','interpretacion.js','estadistica.js?v=40','transversal.js?v=40','series.js?v=40','panel.js?v=40','ejemplo_transversal.csv','ejemplo_series.csv','ejemplo_panel.csv'];
 const URLS=FILES.map(f=>new URL(f,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(URLS.map(url=>new Request(url,{cache:'reload'})));})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('lab-economia-shell-')&&name!==CACHE)await caches.delete(name);await self.clients.claim();})()));
@@ -9,6 +9,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request;if(req.method!=='GET')return;
  const url=new URL(req.url);if(url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
  if(req.mode==='navigate'){event.respondWith((async()=>{const cache=await caches.open(CACHE);return (await cache.match(new URL('index.html',ROOT).href))||fetch(req);})());return;}
+ if(url.pathname===new URL('catalogo.json',ROOT).pathname)return;
  if(!URLS.includes(url.href))return;
  event.respondWith((async()=>{const cache=await caches.open(CACHE);return (await cache.match(req))||fetch(req);})());
 });

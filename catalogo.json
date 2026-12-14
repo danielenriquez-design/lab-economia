@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "activities": [
+    {
+      "version": 1,
+      "id": "LAB53-DESCRIPTIVA",
+      "title": "Explora los ingresos",
+      "module": "descriptiva",
+      "n": 80,
+      "mode": "learn",
+      "questions": [
+        {
+          "text": "¿Qué variable analizaste y cómo se mide?",
+          "options": []
+        },
+        {
+          "text": "Registra la media y la mediana de tu muestra.",
+          "options": []
+        },
+        {
+          "text": "Interpreta la desviación estándar.",
+          "options": []
+        },
+        {
+          "text": "Describe la distribución observada en el histograma.",
+          "options": []
+        },
+        {
+          "text": "¿Qué medida de tendencia central elegirías y por qué?",
+          "options": []
+        }
+      ],
+      "description": "Media, mediana, dispersión e histograma"
+    },
+    {
+      "version": 1,
+      "id": "LAB53-INFERENCIAL",
+      "title": "¿La media es 700?",
+      "module": "inferencial",
+      "n": 100,
+      "mode": "learn",
+      "questions": [
+        {
+          "text": "Plantea H0 y H1 para la media de ingreso (valor de referencia: 700).",
+          "options": []
+        },
+        {
+          "text": "Indica el nivel de significancia y el tipo de contraste.",
+          "options": []
+        },
+        {
+          "text": "Registra el estadístico t y el valor p.",
+          "options": []
+        },
+        {
+          "text": "¿Qué decisión tomas respecto de H0 y por qué?",
+          "options": []
+        },
+        {
+          "text": "Interpreta el intervalo de confianza.",
+          "options": []
+        }
+      ],
+      "description": "Contraste de hipótesis e intervalo de confianza"
+    },
+    {
+      "version": 1,
+      "id": "LAB53-TRANSVERSAL",
+      "title": "¿Qué explica los ingresos?",
+      "module": "transversal",
+      "n": 100,
+      "mode": "learn",
+      "questions": [
+        {
+          "text": "Identifica Y y X y justifica su elección.",
+          "options": []
+        },
+        {
+          "text": "Plantea H0 y H1 para un coeficiente y selecciona las pruebas de diagnóstico.",
+          "options": []
+        },
+        {
+          "text": "Registra R² e interpreta el coeficiente de educación.",
+          "options": []
+        },
+        {
+          "text": "Registra el valor p de Breusch-Pagan e interpreta la decisión.",
+          "options": []
+        },
+        {
+          "text": "¿Qué limitaciones tiene el modelo? Propón una mejora.",
+          "options": []
+        }
+      ],
+      "description": "Regresión y diagnóstico"
+    },
+    {
+      "version": 1,
+      "id": "LAB53-SERIES",
+      "title": "Pronostica las ventas",
+      "module": "series",
+      "n": 72,
+      "mode": "learn",
+      "questions": [
+        {
+          "text": "Identifica la variable y el período temporal.",
+          "options": []
+        },
+        {
+          "text": "Explica qué indican ACF y PACF.",
+          "options": []
+        },
+        {
+          "text": "Plantea las hipótesis de ADF y registra tu decisión.",
+          "options": []
+        },
+        {
+          "text": "Justifica los órdenes del modelo ARIMA y evalúa sus residuos.",
+          "options": []
+        },
+        {
+          "text": "Interpreta el pronóstico y sus limitaciones.",
+          "options": []
+        }
+      ],
+      "description": "Serie mensual y ARIMA"
+    },
+    {
+      "version": 1,
+      "id": "LAB53-PANEL",
+      "title": "Compara empresas",
+      "module": "panel",
+      "n": 100,
+      "mode": "learn",
+      "questions": [
+        {
+          "text": "Identifica Y, X, individuo y tiempo.",
+          "options": []
+        },
+        {
+          "text": "Explica la diferencia entre MCO agrupado y efectos fijos.",
+          "options": []
+        },
+        {
+          "text": "Plantea las hipótesis de Hausman y registra el valor p.",
+          "options": []
+        },
+        {
+          "text": "Justifica la elección del modelo y analiza sus supuestos.",
+          "options": []
+        },
+        {
+          "text": "Interpreta un coeficiente y explica las limitaciones.",
+          "options": []
+        }
+      ],
+      "description": "Efectos fijos y aleatorios"
+    }
+  ],
+  "lessons": [
+    {
+      "title": "Variables dependientes e independientes",
+      "description": "Identifica Y y X antes de estimar un modelo.",
+      "file": "micro-variables.mp4",
+      "caption": "La variable Y es el resultado que queremos explicar. Las variables X son los factores explicativos. En una regresión de ventas, Y son las ventas y X pueden ser precio y publicidad. Una relación estadística no demuestra causalidad."
+    }
+  ]
+}
