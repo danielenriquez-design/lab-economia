@@ -4,17 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LAB ECONOMÍA</title>
+<title>LAB ECONOMÍA 5.0</title>
+<meta name="theme-color" content="#12345c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 
-<link rel="stylesheet" href="estilos.css?v=40">
+<link rel="stylesheet" href="estilos.css?v=50">
 </head>
 
 <body>
 
 <header>
-  <h1>LAB ECONOMÍA 4.0</h1>
+  <h1>LAB ECONOMÍA 5.0</h1>
   <p>Laboratorio Virtual de Estadística y Econometría</p>
   <p>Aprende, analiza e interpreta datos con R</p>
+  <div class="pwa-controls"><button id="installApp" hidden>Instalar aplicación</button><button id="installHelp" class="secondary">Cómo instalar</button><button id="updateApp" hidden>Aplicar actualización</button><p id="pwaStatus" role="status" aria-live="polite"></p><p id="pwaHelp" hidden></p></div>
 </header>
 
 <nav id="tabs" aria-label="Secciones de LAB ECONOMÍA"><button data-tab="datos" aria-pressed="true">Datos</button><button data-tab="guiado">Análisis guiado</button><button data-tab="editor">Código R</button><button data-tab="resultados">Resultados</button><button data-tab="biblioteca">Biblioteca R</button><button data-tab="actividad">Actividades</button><button data-tab="docente">Configurar tarea</button><button data-tab="informe">Informe PDF</button></nav>
@@ -105,10 +111,11 @@ summary(datos)</textarea>
 <footer>
   LAB ECONOMÍA | Innovación educativa e inclusión digital
   <br>
-  Versión experimental 4.0
+  Versión experimental 5.0 · PWA
 </footer>
 
 <script type="module" src="motor.js?v=40"></script>
 
+<script src="pwa.js?v=50" defer></script>
 </body>
 </html>
