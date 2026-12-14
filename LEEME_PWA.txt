@@ -1,10 +1,2 @@
-LAB ECONOMÍA 5.0 — primera etapa PWA (sin contratación de servicios)
-1. Extrae el ZIP y sube todos los archivos de su interior a la raíz del repositorio existente.
-2. Confirma los cambios en main y espera a que GitHub Pages complete el despliegue.
-3. Abre https://danielenriquez-design.github.io/lab-economia/ y recarga. Comprueba que diga 5.0.
-4. Android: Chrome > Instalar aplicación / Añadir a pantalla de inicio. iPhone: Safari > Compartir > Añadir a pantalla de inicio. PC: Chrome/Edge > Instalar.
-5. Abre desde el icono, importa una base de práctica y ejecuta R; comprueba también PDF y actividades.
-6. Para probar el modo sin conexión, abre primero con internet, cierra y activa modo avión. Solo se almacena la interfaz y archivos locales de la aplicación. WebR, paquetes, Excel, PDF y fuentes externas pueden necesitar conexión. No se cachean archivos personales ni enlaces externos.
-7. Las actualizaciones posteriores deben cambiar el identificador de caché del service worker y las referencias versionadas afectadas. Si aparece Aplicar actualización, guarda el trabajo antes de pulsar.
-8. Para volver a 4.0, desregistra el service worker en las herramientas del navegador (Application > Service Workers > Unregister), borra la caché del sitio y restaura el ZIP 4.0 en GitHub. Evita borrar almacenamiento de respuestas si necesitas recuperarlas.
-Esta etapa conserva la lógica de 4.0. No incluye todavía preguntas dinámicas, mejoras de recuperación ni optimización de WebR. La instalación y ejecución real deben validarse en dispositivos.
+ECONOMETRICS LAB 360 — versión 5.1
+Sube todos los archivos a la raíz del repositorio existente. Conserva la URL y el ID de la PWA. Guarda tus informes antes de actualizar. Abre la app con internet y pulsa Aplicar actualización si aparece; cierra y abre nuevamente. El nombre/icono instalado puede tardar en actualizarse. No borres datos del sitio. Si debes reinstalar, respalda antes las actividades. WebR y servicios externos requieren conexión según disponibilidad. Esta versión cambia la identidad visual; no modifica la metodología ni añade cuestionarios dinámicos.

@@ -9,7 +9,7 @@
   install.onclick=async()=>{if(!promptEvent)return;const p=promptEvent;promptEvent=null;install.hidden=true;try{await p.prompt();await p.userChoice;}catch(e){status.textContent='Usa el menú del navegador para instalar.';}};
   window.addEventListener('appinstalled',()=>{promptEvent=null;installed();});
   help.onclick=()=>{const box=$('pwaHelp');box.hidden=!box.hidden;box.textContent='Android: abre en Chrome y usa el menú ⋮ → Instalar aplicación o Añadir a pantalla de inicio. iPhone: abre en Safari, toca Compartir → Añadir a pantalla de inicio. Computadora: busca Instalar en el menú de Chrome o Edge. Si no aparece, actualiza el navegador y verifica que la página use HTTPS.';};
-  function connection(){if(!navigator.onLine)status.textContent='Sin conexión: interfaz local disponible si ya se guardó. R y los servicios externos pueden requerir internet.';else if(standalone())installed();else status.textContent='Con conexión. Puedes instalar LAB ECONOMÍA desde tu navegador.';}
+  function connection(){if(!navigator.onLine)status.textContent='Sin conexión: interfaz local disponible si ya se guardó. R y los servicios externos pueden requerir internet.';else if(standalone())installed();else status.textContent='Con conexión. Puedes instalar ECONOMETRICS LAB 360 desde tu navegador.';}
   window.addEventListener('online',connection);window.addEventListener('offline',connection);connection();
   if(!('serviceWorker' in navigator)){status.textContent='Este navegador no admite el almacenamiento PWA.';return;}
   function offer(){if(registration?.waiting)update.hidden=false;}

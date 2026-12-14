@@ -4,26 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LAB ECONOMÍA 5.0</title>
-<meta name="theme-color" content="#12345c">
+<title>ECONOMETRICS LAB 360</title>
+<meta name="theme-color" content="#102b49">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 
-<link rel="stylesheet" href="estilos.css?v=50">
+<link rel="stylesheet" href="estilos.css?v=51">
 </head>
 
 <body>
 
 <header>
-  <h1>LAB ECONOMÍA 5.0</h1>
+  <img class="brand-icon" src="icon-192.png" alt="" width="72" height="72"><h1>ECONOMETRICS <span>LAB 360</span></h1>
   <p>Laboratorio Virtual de Estadística y Econometría</p>
-  <p>Aprende, analiza e interpreta datos con R</p>
+  <p>Aprende. Analiza. Decide.</p>
   <div class="pwa-controls"><button id="installApp" hidden>Instalar aplicación</button><button id="installHelp" class="secondary">Cómo instalar</button><button id="updateApp" hidden>Aplicar actualización</button><p id="pwaStatus" role="status" aria-live="polite"></p><p id="pwaHelp" hidden></p></div>
 </header>
 
-<nav id="tabs" aria-label="Secciones de LAB ECONOMÍA"><button data-tab="datos" aria-pressed="true">Datos</button><button data-tab="guiado">Análisis guiado</button><button data-tab="editor">Código R</button><button data-tab="resultados">Resultados</button><button data-tab="biblioteca">Biblioteca R</button><button data-tab="actividad">Actividades</button><button data-tab="docente">Configurar tarea</button><button data-tab="informe">Informe PDF</button></nav>
+<nav id="tabs" aria-label="Secciones de ECONOMETRICS LAB 360"><button data-tab="datos" aria-pressed="true">Datos</button><button data-tab="guiado">Análisis guiado</button><button data-tab="editor">Código R</button><button data-tab="resultados">Resultados</button><button data-tab="biblioteca">Biblioteca R</button><button data-tab="actividad">Actividades</button><button data-tab="docente">Configurar tarea</button><button data-tab="informe">Informe PDF</button></nav>
 <main>
 
 <section>
@@ -73,7 +73,7 @@
   <h2>Editor de código R</h2><p id="codeOrigin" class="hint">Puedes generar código desde Análisis guiado, usar la biblioteca R o escribir tus propios comandos.</p><button class="secondary" onclick="labShowPage('guiado')">Generar código según mis datos</button><button class="secondary" onclick="labShowPage('biblioteca')">Consultar biblioteca R</button><details id="codeExplanation"><summary>¿Cómo se interpreta el código?</summary><p><code>base</code>: datos importados. <code>&lt;-</code>: asignación. <code>lm()</code>: regresión lineal. <code>~</code>: relación entre respuesta y predictores. <code>summary()</code>: resumen. <code>alpha</code>: nivel de significancia. <code>t.test()</code>: contraste de media. <code>arima()</code>: modelo temporal. <code>plm()</code>: modelo de panel.</p></details>
 
   <textarea id="code" spellcheck="false"
-    autocapitalize="off" autocomplete="off"># Bienvenido a LAB ECONOMÍA
+    autocapitalize="off" autocomplete="off"># Bienvenido a ECONOMETRICS LAB 360
 
 datos <- c(10, 15, 20, 25, 30)
 
@@ -109,13 +109,13 @@ summary(datos)</textarea>
 </main>
 
 <footer>
-  LAB ECONOMÍA | Innovación educativa e inclusión digital
+  ECONOMETRICS LAB 360 | Innovación educativa e inclusión digital
   <br>
-  Versión experimental 5.0 · PWA
+  Versión experimental 5.1 · PWA
 </footer>
 
-<script type="module" src="motor.js?v=40"></script>
+<script type="module" src="motor.js?v=51"></script>
 
-<script src="pwa.js?v=50" defer></script>
+<script src="pwa.js?v=51" defer></script>
 </body>
 </html>

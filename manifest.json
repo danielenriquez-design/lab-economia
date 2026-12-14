@@ -1,13 +1,13 @@
 {
   "id": "./",
   "name": "ECONOMETRICS LAB 360",
-  "short_name": "ECONOMETRICS",
+  "short_name": "Econometrics",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#12345c",
-  "theme_color": "#12345c",
+  "background_color": "#102b49",
+  "theme_color": "#102b49",
   "icons": [
     {
       "src": "icon-192.png",

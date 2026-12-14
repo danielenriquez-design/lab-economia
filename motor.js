@@ -1,6 +1,6 @@
-import {setupAcademic} from "./academico.js?v=40";
+import {setupAcademic} from "./academico.js?v=51";
 import {examples} from "./ejercicios.js";
-import {setupGuide} from "./guiado.js?v=40";
+import {setupGuide} from "./guiado.js?v=51";
 import {setupData} from "./datos.js?v=40";
 
 
@@ -34,7 +34,7 @@ document.getElementById("download").onclick = () => {
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "resultados_lab_economia.txt";
+  link.download = "resultados_econometrics.txt";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
