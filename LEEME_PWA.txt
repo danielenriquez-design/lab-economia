@@ -1,2 +1,4 @@
 ECONOMETRICS LAB 360 — versión 5.1
 Sube todos los archivos a la raíz del repositorio existente. Conserva la URL y el ID de la PWA. Guarda tus informes antes de actualizar. Abre la app con internet y pulsa Aplicar actualización si aparece; cierra y abre nuevamente. El nombre/icono instalado puede tardar en actualizarse. No borres datos del sitio. Si debes reinstalar, respalda antes las actividades. WebR y servicios externos requieren conexión según disponibilidad. Esta versión cambia la identidad visual; no modifica la metodología ni añade cuestionarios dinámicos.
+
+Versión 5.2: ruta numerada, botones Anterior/Siguiente, opciones visibles y misión de práctica. Subir todos los archivos a la raíz. Abrir con conexión, aplicar actualización si aparece; no desinstalar. La barra indica posición, no logro académico. La misión guarda la mejor marca local; no acredita competencias.

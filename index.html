@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 
-<link rel="stylesheet" href="estilos.css?v=51">
+<link rel="stylesheet" href="estilos.css?v=52">
 </head>
 
 <body>
@@ -23,7 +23,7 @@
   <div class="pwa-controls"><button id="installApp" hidden>Instalar aplicación</button><button id="installHelp" class="secondary">Cómo instalar</button><button id="updateApp" hidden>Aplicar actualización</button><p id="pwaStatus" role="status" aria-live="polite"></p><p id="pwaHelp" hidden></p></div>
 </header>
 
-<nav id="tabs" aria-label="Secciones de ECONOMETRICS LAB 360"><button data-tab="datos" aria-pressed="true">Datos</button><button data-tab="guiado">Análisis guiado</button><button data-tab="editor">Código R</button><button data-tab="resultados">Resultados</button><button data-tab="biblioteca">Biblioteca R</button><button data-tab="actividad">Actividades</button><button data-tab="docente">Configurar tarea</button><button data-tab="informe">Informe PDF</button></nav>
+<nav id="tabs" aria-label="Ruta de aprendizaje"><button data-tab="datos" aria-pressed="true"><b>01</b><span>Preparar datos<small>Importa o carga una base</small></span></button><button data-tab="guiado" aria-pressed="false"><b>02</b><span>Configurar análisis<small>Modelo, variables y pruebas</small></span></button><button data-tab="editor" aria-pressed="false"><b>03</b><span>Generar y ejecutar R<small>Código automático o libre</small></span></button><button data-tab="resultados" aria-pressed="false"><b>04</b><span>Revisar resultados<small>Tablas y gráficos</small></span></button><button data-tab="actividad" aria-pressed="false"><b>05</b><span>Responder actividad<small>Preguntas y conclusiones</small></span></button><button data-tab="informe" aria-pressed="false"><b>06</b><span>Descargar informe<small>Evidencia en PDF</small></span></button></nav><div class="route-progress"><span id="routeText">Paso 1 de 6</span><progress id="routeProgress" max="6" value="1"></progress><small>Posición en la ruta, no calificación.</small></div><div class="tools"><span>Accesos directos</span><button data-tab="actividad">Iniciar tarea</button><button data-tab="biblioteca">Biblioteca R</button><button data-tab="docente">Área docente</button><button data-tab="misiones">Misiones</button></div>
 <main>
 
 <section>
@@ -33,7 +33,7 @@
 </section>
 
 <section data-page="datos">
-  <h2>Importar base de datos</h2>
+  <h2>1. Preparar datos</h2>
   <p>Selecciona un archivo Excel o CSV. La primera fila debe contener los nombres de las variables.</p>
   <label for="source">Origen de datos</label><select id="source"><option value="local">Mi dispositivo (Excel o CSV)</option><option value="library">Biblioteca de práctica</option><option value="url">Enlace directo compatible</option><option value="drive">Google Drive / Google Sheets</option></select>
 <div id="localSource"><input id="dataFile" type="file" accept=".xlsx,.xls,.csv" disabled></div>
@@ -47,7 +47,7 @@
   <button id="inspectData" class="secondary" disabled>Ver resumen de la base</button>
   <p>La base importada se llama <code>base</code> en R. Usa <code>names(base)</code> para consultar sus variables.</p>
 </section>
-<section id="guiado" data-page="guiado" hidden><h2>Análisis guiado</h2><p>Importa una base o utiliza un ejercicio de práctica. El análisis guiado genera código R editable.</p>
+<section id="guiado" data-page="guiado" hidden><h2>2. Configurar análisis</h2><p>Importa una base o utiliza un ejercicio de práctica. El análisis guiado genera código R editable.</p>
 <label for="modulo">Módulo</label><select id="modulo"><option value="descriptiva">Estadística descriptiva</option><option value="inferencial">Estadística inferencial</option><option value="transversal">Corte transversal (MCO)</option><option value="series">Series de tiempo</option><option value="panel">Datos de panel</option></select>
 <h3>Roles de las variables</h3><p class="hint">Asigna un rol a cada variable. Solo se admite una Y y un identificador de cada tipo.</p><div id="roles"></div><p id="equation" class="equation" aria-live="polite"></p><h3>Hipótesis y decisiones</h3><label for="research">Hipótesis de investigación (escribe antes de analizar)</label><textarea id="research" class="short" placeholder="¿Qué relación esperas encontrar y por qué?"></textarea><label for="hyp0">Tu hipótesis nula</label><input id="hyp0" type="text" placeholder="H₀"><label for="hyp1">Tu hipótesis alternativa</label><input id="hyp1" type="text" placeholder="H₁"><div id="directionBox"><label for="direction">Contraste individual (media o coeficiente)</label><select id="direction"><option value="two.sided">Bilateral: distinto de</option><option value="greater">Unilateral: mayor que</option><option value="less">Unilateral: menor que</option></select></div><div id="helpMode"><label for="assistance">Nivel de asistencia</label><select id="assistance"><option value="learn">Aprendizaje: hipótesis y decisiones</option><option value="intermediate">Intermedio: resultados sin decisión</option><option value="advanced">Avanzado: código editable</option></select></div><h3>Pruebas y herramientas</h3><div id="testHelp" class="hint"></div><div id="tests" class="checks"></div><button id="allTests" class="secondary" type="button">Seleccionar todas</button>
 <div id="camposSerie"><label for="freq">Frecuencia (1 anual, 4 trimestral, 12 mensual)</label><input id="freq" type="number" min="1" max="365" value="1"><label for="orden">Orden ARIMA (p,d,q)</label><input id="orden" value="1,1,1"><label for="horizonte">Horizonte de pronóstico</label><input id="horizonte" type="number" min="1" max="100" value="4"></div>
@@ -89,7 +89,7 @@ summary(datos)</textarea>
 </section>
 
 <section data-page="resultados" hidden>
-  <h2>Resultados del análisis</h2>
+  <h2>4. Revisar resultados</h2>
   <pre id="output">Aquí aparecerán los resultados.</pre>
 
   <button id="download" class="secondary">
@@ -103,19 +103,20 @@ summary(datos)</textarea>
 </section>
 
 <section data-page="biblioteca" hidden><h2>Biblioteca de comandos R</h2><p class="hint">Los comandos se adaptan a los roles asignados en Análisis guiado. Puedes copiar o insertar código en el editor. Algunos requieren estimar primero el modelo.</p><label>Buscar</label><input id="commandSearch" type="search" placeholder="Ej. Breusch-Pagan"><div id="commandList"></div></section>
-<section data-page="actividad" hidden><h2>Actividades académicas</h2><p>Selecciona una actividad de práctica o importa el archivo JSON compartido por tu docente. Usa tu código institucional, no tu cédula.</p><label>Actividad de práctica</label><select id="activityPreset"><option value="descriptiva">Estadística descriptiva</option><option value="inferencial">Estadística inferencial</option><option value="transversal" selected>Regresión y diagnóstico</option><option value="series">Series de tiempo</option><option value="panel">Datos de panel</option></select><button id="choosePreset">Elegir práctica</button><label>Archivo de actividad del docente (.json)</label><input id="activityFile" type="file" accept=".json,application/json"><div id="activityInfo"></div><label>Nombres y apellidos</label><input id="studentName" autocomplete="off" maxlength="120"><label>Código institucional</label><input id="studentId" autocomplete="off" maxlength="80"><button id="startActivity" disabled>Iniciar actividad y cargar mi base individual</button><p id="activityStatus" role="status"></p><div id="questions"></div><button id="goActivityAnalysis" disabled>Ir al análisis guiado</button><button id="finishActivity" disabled>Revisar informe y descargar PDF</button><button id="resetActivity" class="secondary">Borrar actividad guardada de este dispositivo</button></section>
+<section data-page="actividad" hidden><h2>5. Actividades académicas</h2><p class="hint">Si tienes una tarea asignada, empieza aquí antes del paso 1 para generar tus datos individuales.</p><p>Selecciona una actividad de práctica o importa el archivo JSON compartido por tu docente. Usa tu código institucional, no tu cédula.</p><label>Actividad de práctica</label><select id="activityPreset"><option value="descriptiva">Estadística descriptiva</option><option value="inferencial">Estadística inferencial</option><option value="transversal" selected>Regresión y diagnóstico</option><option value="series">Series de tiempo</option><option value="panel">Datos de panel</option></select><button id="choosePreset">Elegir práctica</button><label>Archivo de actividad del docente (.json)</label><input id="activityFile" type="file" accept=".json,application/json"><div id="activityInfo"></div><label>Nombres y apellidos</label><input id="studentName" autocomplete="off" maxlength="120"><label>Código institucional</label><input id="studentId" autocomplete="off" maxlength="80"><button id="startActivity" disabled>Iniciar actividad y cargar mi base individual</button><p id="activityStatus" role="status"></p><div id="questions"></div><button id="goActivityAnalysis" disabled>Ir al análisis guiado</button><button id="finishActivity" disabled>Revisar informe y descargar PDF</button><button id="resetActivity" class="secondary">Borrar actividad guardada de este dispositivo</button></section>
 <section data-page="docente" hidden><h2>Configurador de actividades</h2><p class="hint">Herramienta local, sin autenticación. Crea un archivo JSON para compartir por Meet, Drive o Moodle. No incluyas respuestas correctas ni información privada. No es un panel seguro de calificaciones.</p><label>Código único de actividad</label><input id="teacherId" value="ECO-001" maxlength="60"><label>Título</label><input id="teacherTitle" value="Actividad de análisis econométrico" maxlength="150"><label>Módulo</label><select id="teacherModule"><option value="descriptiva">Estadística descriptiva</option><option value="inferencial">Estadística inferencial</option><option value="transversal" selected>Corte transversal</option><option value="series">Series de tiempo</option><option value="panel">Datos de panel</option></select><label>Observaciones (en panel se redondea a grupos de 10 períodos)</label><input id="teacherN" type="number" min="40" max="500" value="100"><label>Modalidad</label><select id="teacherMode"><option value="evaluation">Evaluación: sin decisiones sugeridas</option><option value="learn">Aprendizaje: con ayudas</option></select><label>Preguntas (una por línea; respuestas escritas breves)</label><textarea id="teacherQuestions" class="short"></textarea><p class="hint">Opcional: preguntas de opción múltiple con formato Pregunta | Opción 1 | Opción 2 | Opción 3. No se incluye clave de respuestas.</p><button id="teacherDefault" class="secondary">Cargar preguntas sugeridas</button><button id="teacherExport">Descargar actividad JSON</button><p id="teacherStatus" role="status"></p></section>
-<section data-page="informe" hidden><h2>Informe académico PDF</h2><p>Incluye identificación, actividad, hipótesis, código efectivamente ejecutado, resultados, gráficos y respuestas. Los registros son locales y no certifican identidad ni autoría.</p><label>Nombre para informe libre (si no hay actividad)</label><input id="reportName" maxlength="120"><div id="reportSummary"></div><button id="makePdf">Descargar PDF</button><button id="printReport" class="secondary">Imprimir / guardar como PDF</button><p id="reportStatus" role="status"></p></section>
-</main>
+<section data-page="informe" hidden><h2>6. Informe académico PDF</h2><p>Incluye identificación, actividad, hipótesis, código efectivamente ejecutado, resultados, gráficos y respuestas. Los registros son locales y no certifican identidad ni autoría.</p><label>Nombre para informe libre (si no hay actividad)</label><input id="reportName" maxlength="120"><div id="reportSummary"></div><button id="makePdf">Descargar PDF</button><button id="printReport" class="secondary">Imprimir / guardar como PDF</button><p id="reportStatus" role="status"></p></section>
+<section data-page="misiones" hidden><div class="mission-head"><span>ENTRENAMIENTO · NIVEL 1</span><h2>Rescata las ventas</h2><p>Una empresa necesita analizar sus ventas. Resuelve cuatro desafíos.</p></div><div id="missionGame"></div></section><div id="routeActions" class="route-actions"><button id="previousStep" class="secondary">← Anterior</button><button id="nextStep">Siguiente →</button></div></main>
 
 <footer>
   ECONOMETRICS LAB 360 | Innovación educativa e inclusión digital
   <br>
-  Versión experimental 5.1 · PWA
+  Versión experimental 5.2 · PWA
 </footer>
 
-<script type="module" src="motor.js?v=51"></script>
+<script type="module" src="motor.js?v=52"></script>
 
-<script src="pwa.js?v=51" defer></script>
+<script src="experiencia.js?v=52" defer></script>
+<script src="pwa.js?v=52" defer></script>
 </body>
 </html>
