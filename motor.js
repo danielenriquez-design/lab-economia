@@ -1,8 +1,11 @@
 import {examples} from "./ejercicios.js";
-import {setupGuide} from "./guiado.js";
-import {setupData} from "./datos.js";
+import {setupGuide} from "./guiado.js?v=31";
+import {setupData} from "./datos.js?v=31";
 
 
+export function showPage(page){document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tab===page)));}
+document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>showPage(el.dataset.tab));
+window.labShowPage=showPage;
 const code = document.getElementById("code");
 const output = document.getElementById("output");
 const status = document.getElementById("status");
@@ -56,6 +59,7 @@ try {
   run.onclick = async () => {
 
     data.setBusy(true);
+    showPage("resultados");
     output.textContent = "Procesando...";
     plots.replaceChildren();
 

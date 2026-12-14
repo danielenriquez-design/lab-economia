@@ -5,9 +5,11 @@ export function setupData({webR,shelter,guide,run,code}) {
   const inspectData = document.getElementById("inspectData");
   const dataMessage = document.getElementById("dataMessage");
   const preview = document.getElementById("preview");
+  const $=id=>document.getElementById(id);
   let workbook, XLSX, busy = false, imported = false;
   function controls() {
     guide.setBusy(busy);
+    for(const id of ["loadLibrary","loadUrl","source"]) $(id).disabled=busy;
     run.disabled = busy;
     fileInput.disabled = busy;
     sheet.disabled = busy || !workbook;
@@ -16,20 +18,21 @@ export function setupData({webR,shelter,guide,run,code}) {
   }
   controls();
   dataMessage.textContent = "Selecciona un archivo de hasta 10 MB.";
-  fileInput.onchange = async () => {
-    const file = fileInput.files[0];
-    if (!file) return;
-    busy = true; workbook = null; sheet.replaceChildren(); controls();
-    dataMessage.textContent = "Leyendo archivo...";
-    try {
-      if (file.size > 10 * 1024 * 1024) throw new Error("El archivo supera 10 MB.");
-      XLSX ??= await import("https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs");
-      workbook = XLSX.read(await file.arrayBuffer(), {type:"array", raw:true});
-      for (const name of workbook.SheetNames) sheet.add(new Option(name,name));
-      dataMessage.textContent = "Selecciona la hoja y pulsa Importar a R. La vista anterior se conserva hasta importar correctamente.";
-    } catch(e) { workbook = null; dataMessage.textContent = "Error: " + e.message; }
-    finally { busy = false; controls(); }
-  };
+  async function readWorkbook(buffer){
+    if(buffer.byteLength>10*1024*1024) throw Error("El archivo supera 10 MB.");
+    if(/^\s*(?:<!doctype html|<html|<head)/i.test(new TextDecoder().decode(buffer.slice(0,512)))) throw Error("El enlace devolvió una página web, no datos.");
+    XLSX ??= await import("https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs");
+    workbook=XLSX.read(buffer,{type:"array",raw:true});
+    if(!workbook.SheetNames.length) throw Error("Archivo sin hojas.");
+    for(const name of workbook.SheetNames) sheet.add(new Option(name,name));
+    dataMessage.textContent="Selecciona la hoja y pulsa Importar a R.";
+  }
+  async function readSource(getBuffer){busy=true;workbook=null;sheet.replaceChildren();controls();dataMessage.textContent="Leyendo archivo...";try{await readWorkbook(await getBuffer());}catch(e){workbook=null;dataMessage.textContent="Error: "+e.message;}finally{busy=false;controls();}}
+  fileInput.onchange=()=>{const f=fileInput.files[0];if(f)readSource(()=>{if(f.size>10*1024*1024)throw Error("El archivo supera 10 MB.");return f.arrayBuffer();});};
+  $('source').onchange=()=>{const v=$('source').value;$('localSource').hidden=v!=='local';$('librarySource').hidden=v!=='library';$('urlSource').hidden=!['url','drive'].includes(v);$('urlHint').textContent=v==='drive'?'Google Sheets público puede exportarse como CSV si Google permite la solicitud. Para archivos privados o bloqueados, abre el enlace y descarga manualmente.':'El servidor debe permitir acceso desde este sitio (CORS).';$('driveFallback').hidden=true;};
+  async function fetchBuffer(url){const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('HTTP '+r.status);if(/text\/html/i.test(r.headers.get('content-type')||''))throw Error('El enlace devuelve HTML; descarga el archivo manualmente.');const limit=10*1024*1024;if(Number(r.headers.get('content-length'))>limit)throw Error('Archivo superior a 10 MB.');const reader=r.body.getReader();let chunks=[],n=0;while(true){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>limit){await reader.cancel();throw Error('Archivo superior a 10 MB.');}chunks.push(value);}return new Blob(chunks).arrayBuffer();}
+  $('loadLibrary').onclick=async()=>{await readSource(()=>fetchBuffer(new URL($('library').value,location.href)));if(workbook)await loadData.onclick();};
+  $('loadUrl').onclick=async()=>{await readSource(async()=>{const u=new URL($('dataUrl').value.trim());if(u.protocol!=='https:'||u.username||u.password)throw Error('Usa un enlace HTTPS válido.');$('driveFallback').href=u.href;$('driveFallback').hidden=false;let target=u.href;if($('source').value==='drive'){const match=u.hostname==='docs.google.com'&&u.pathname.match(/^\/spreadsheets\/d\/([\w-]+)/);if(match){const gid=u.searchParams.get('gid')||new URLSearchParams(u.hash.slice(1)).get('gid')||'0';target='https://docs.google.com/spreadsheets/d/'+match[1]+'/export?format=csv&gid='+encodeURIComponent(gid);}else{const id=u.hostname==='drive.google.com'&&(u.pathname.match(/\/file\/d\/([\w-]+)/)?.[1]||u.searchParams.get('id'));if(!id)throw Error('Enlace de Drive no reconocido; descarga manualmente.');target='https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);}}try{return await fetchBuffer(target);}catch(e){throw Error('No se pudo importar directamente. Abre el enlace y descarga el archivo. '+e.message);}});};
   loadData.onclick = async () => {
     busy = true; controls(); dataMessage.textContent = "Importando...";
     try {

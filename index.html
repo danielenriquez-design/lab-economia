@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LAB ECONOMÍA</title>
 
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=31">
 </head>
 
 <body>
@@ -17,6 +17,7 @@
   <p>Aprende, analiza e interpreta datos con R</p>
 </header>
 
+<nav id="tabs" aria-label="Secciones de LAB ECONOMÍA"><button data-tab="datos" aria-pressed="true">Datos</button><button data-tab="guiado">Análisis guiado</button><button data-tab="editor">Código R</button><button data-tab="resultados">Resultados</button></nav>
 <main>
 
 <section>
@@ -25,10 +26,13 @@
   </div>
 </section>
 
-<section>
+<section data-page="datos">
   <h2>Importar base de datos</h2>
   <p>Selecciona un archivo Excel o CSV. La primera fila debe contener los nombres de las variables.</p>
-  <input id="dataFile" type="file" accept=".xlsx,.xls,.csv" disabled>
+  <label for="source">Origen de datos</label><select id="source"><option value="local">Mi dispositivo (Excel o CSV)</option><option value="library">Biblioteca de práctica</option><option value="url">Enlace directo compatible</option><option value="drive">Google Drive / Google Sheets</option></select>
+<div id="localSource"><input id="dataFile" type="file" accept=".xlsx,.xls,.csv" disabled></div>
+<div id="librarySource" hidden><label for="library">Base por asignatura</label><select id="library"><optgroup label="Estadística Aplicada"><option value="ejemplo_transversal.csv">Ingresos, educación y experiencia (sintética)</option></optgroup><optgroup label="Econometría Básica"><option value="ejemplo_transversal.csv">Corte transversal: ingresos (sintética)</option></optgroup><optgroup label="Econometría Aplicada"><option value="ejemplo_series.csv">Ventas mensuales (sintética)</option><option value="ejemplo_panel.csv">Panel de empresas (sintética)</option></optgroup></select><button id="loadLibrary" disabled>Cargar base de práctica</button></div>
+<div id="urlSource" hidden><label for="dataUrl">Enlace HTTPS al archivo</label><input id="dataUrl" type="url" placeholder="https://…"><button id="loadUrl" disabled>Leer enlace</button><p class="hint" id="urlHint"></p><a id="driveFallback" hidden target="_blank" rel="noopener noreferrer">Abrir enlace en una pestaña para descargar manualmente</a></div>
   <label for="sheet">Hoja o tabla:</label>
   <select id="sheet" disabled></select>
   <button id="loadData" disabled>Importar a R</button>
@@ -37,16 +41,14 @@
   <button id="inspectData" class="secondary" disabled>Ver resumen de la base</button>
   <p>La base importada se llama <code>base</code> en R. Usa <code>names(base)</code> para consultar sus variables.</p>
 </section>
-<section id="guiado"><h2>Análisis guiado</h2><p>Importa una base o utiliza un ejercicio de práctica. El análisis guiado genera código R editable.</p>
+<section id="guiado" data-page="guiado" hidden><h2>Análisis guiado</h2><p>Importa una base o utiliza un ejercicio de práctica. El análisis guiado genera código R editable.</p>
 <label for="modulo">Módulo</label><select id="modulo"><option value="descriptiva">Estadística descriptiva</option><option value="inferencial">Estadística inferencial</option><option value="transversal">Corte transversal (MCO)</option><option value="series">Series de tiempo</option><option value="panel">Datos de panel</option></select>
-<label for="y">Variable principal / dependiente</label><select id="y"></select><div id="camposX"><p>Variables explicativas</p><div class="checks" id="xs"></div></div>
-<div id="camposTiempo"><label for="tiempo">Variable temporal (orden cronológico)</label><select id="tiempo"></select><p class="hint">Usa fechas ISO (AAAA-MM-DD) o números cronológicos; intervalos regulares.</p></div>
-<div id="camposPanel"><label for="individuo">Identificador de individuo</label><select id="individuo"></select></div>
+<h3>Roles de las variables</h3><p class="hint">Asigna un rol a cada variable. Solo se admite una Y y un identificador de cada tipo.</p><div id="roles"></div><p id="equation" class="equation" aria-live="polite"></p><h3>Pruebas y herramientas</h3><div id="tests" class="checks"></div><button id="allTests" class="secondary" type="button">Seleccionar todas</button>
 <div id="camposSerie"><label for="freq">Frecuencia (1 anual, 4 trimestral, 12 mensual)</label><input id="freq" type="number" min="1" max="365" value="1"><label for="orden">Orden ARIMA (p,d,q)</label><input id="orden" value="1,1,1"><label for="horizonte">Horizonte de pronóstico</label><input id="horizonte" type="number" min="1" max="100" value="4"></div>
 <div id="camposInferencia"><label for="mu">Media hipotética</label><input id="mu" type="number" value="0" step="any"></div>
 <label for="alpha">Nivel de significancia</label><select id="alpha"><option value="0.05">5 %</option><option value="0.01">1 %</option><option value="0.10">10 %</option></select>
 <p id="guiaInfo" class="hint"></p><button id="generar" disabled>Generar código R</button><button id="paquetes" class="secondary" disabled>Preparar paquetes del módulo</button><p id="paqueteEstado" role="status"></p></section>
-<section>
+<section data-page="editor" hidden>
   <h2>Ejercicios de práctica</h2>
 
   <select id="examples">
@@ -61,7 +63,7 @@
   </select>
 </section>
 
-<section>
+<section data-page="editor" hidden>
   <h2>Editor de código R</h2>
 
   <textarea id="code" spellcheck="false"
@@ -80,7 +82,7 @@ summary(datos)</textarea>
   </button>
 </section>
 
-<section>
+<section data-page="resultados" hidden>
   <h2>Resultados del análisis</h2>
   <pre id="output">Aquí aparecerán los resultados.</pre>
 
@@ -89,7 +91,7 @@ summary(datos)</textarea>
   </button>
 </section>
 
-<section>
+<section data-page="resultados" hidden>
   <h2>Gráficos estadísticos</h2>
   <div id="plots"></div>
 </section>
@@ -99,10 +101,10 @@ summary(datos)</textarea>
 <footer>
   LAB ECONOMÍA | Innovación educativa e inclusión digital
   <br>
-  Versión experimental 3.0
+  Versión experimental 3.1
 </footer>
 
-<script type="module" src="motor.js"></script>
+<script type="module" src="motor.js?v=31"></script>
 
 </body>
 </html>

@@ -1,5 +1,4 @@
-LAB ECONOMÍA 3.0 — versión experimental
-Sube todos los archivos de esta carpeta juntos a la raíz del repositorio, no la carpeta ni el ZIP. Conserva README.md de GitHub. Confirma el commit en main.
-Abre la página publicada, importa un CSV de ejemplo, selecciona módulo y variables, prepara paquetes si corresponde, genera código y ejecuta.
-Transversal: ingreso / educacion y experiencia. Series: ventas / periodo, frecuencia 12, orden 1,1,1 (ejemplo, no selección óptima). Panel: ventas / capital y trabajadores / empresa / anio.
-Datos sintéticos con fines docentes. Los paquetes requieren internet y compatibilidad WebR. Las pruebas no verifican todos los supuestos ni sustituyen el criterio econométrico. No se ha probado en navegador ni en móviles; se verificó sintaxis JavaScript. Los archivos se procesan en el navegador y no se guardan de forma permanente. No uses datos sensibles. Recargar pierde el entorno R.
+LAB ECONOMÍA 3.1 — subir los 15 archivos a la raíz de GitHub, no el ZIP. Mantener README.md.
+Datos: archivo local, biblioteca sintética, enlace HTTPS compatible con CORS, intento de exportación pública Drive/Sheets con alternativa de descarga manual. No hay OAuth ni integración privada. No compartir datos personales en el repositorio público.
+Análisis guiado: asignar roles, elegir pruebas, preparar paquetes cuando se requieran, generar y ejecutar código. Series ARIMA univariadas; verificar intervalos regulares. Panel: identificadores distintos y sin duplicados. Los paquetes dependen de WebR y conexión.
+Validación: sintaxis JS y generación de código verificadas localmente; no se ha ejecutado WebR ni probado en celulares o GitHub Pages. Revisar importación, paquetes y resultados antes de uso docente.
