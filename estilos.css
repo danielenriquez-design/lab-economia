@@ -1,0 +1,114 @@
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  color: #203047;
+}
+
+header {
+  background: #12345c;
+  color: white;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  font-size: 14px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 15px;
+}
+
+section {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 230px;
+  font-family: monospace;
+  background: #f8fafc;
+}
+
+button {
+  background: #176a54;
+  color: white;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px 0;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.secondary {
+  background: #475569;
+}
+
+pre {
+  background: #172333;
+  color: #e2f5e9;
+  padding: 15px;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 14px;
+  min-height: 100px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 15px auto;
+}
+
+#status {
+  padding: 12px;
+  background: #e4edf7;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-size: 13px;
+}
+.table-scroll { overflow:auto; max-height:340px; }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th,td { padding:9px; border:1px solid #cbd5e1; text-align:left; white-space:nowrap; }
+th { background:#e4edf7; position:sticky; top:0; }
+input[type=file] { max-width:100%; font-size:16px; margin:8px 0; }
+#dataMessage { overflow-wrap:anywhere; }
+@media(max-width:600px) { main {padding:8px;} section {padding:12px;} button {width:100%;} h2 {font-size:20px;} }
+
+label{display:block;margin-top:12px} input,select{max-width:100%;font-size:16px} .checks label{display:flex;gap:9px;align-items:center} .checks input{width:20px;height:20px} .hint{color:#475569;font-size:14px} @media(max-width:600px){button{width:100%} section{padding:12px} main{padding:8px}}

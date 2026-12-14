@@ -1,0 +1,112 @@
+import {examples} from "./ejercicios.js";
+import {setupGuide} from "./guiado.js";
+import {setupData} from "./datos.js";
+
+
+const code = document.getElementById("code");
+const output = document.getElementById("output");
+const status = document.getElementById("status");
+const plots = document.getElementById("plots");
+const run = document.getElementById("run");
+
+document.getElementById("examples")
+.addEventListener("change", function() {
+  if (examples[this.value]) {
+    code.value = examples[this.value];
+  }
+});
+
+document.getElementById("clear").onclick = () => {
+  output.textContent = "";
+  plots.replaceChildren();
+};
+
+document.getElementById("download").onclick = () => {
+  const file = new Blob(
+    [code.value + "\n\nRESULTADOS\n\n" + output.textContent],
+    {type: "text/plain;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "resultados_lab_economia.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+try {
+
+  const { WebR } = await import(
+    "https://webr.r-wasm.org/latest/webr.mjs"
+  );
+
+  const webR = new WebR();
+
+  await webR.init();
+
+  const shelter = await new webR.Shelter();
+
+  status.textContent = "Motor R listo para trabajar.";
+  status.style.background = "#dcfce7";
+  run.disabled = false;
+
+  const guide = setupGuide({webR,code, setBusy:v=>data.setBusy(v)});
+  const data = setupData({webR,shelter,guide,run,code});
+  run.onclick = async () => {
+
+    data.setBusy(true);
+    output.textContent = "Procesando...";
+    plots.replaceChildren();
+
+    try {
+
+      const result = await shelter.captureR(code.value, {
+        withAutoprint: true
+      });
+
+      output.textContent = result.output
+        .map(item => {
+          if (typeof item.data === "string") {
+            return item.data;
+          }
+          return item.data?.message || String(item.data);
+        })
+        .join("\n") || "Ejecución completada.";
+
+      for (const image of result.images) {
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = image.width;
+        canvas.height = image.height;
+
+        canvas.getContext("2d").drawImage(image, 0, 0);
+
+        plots.appendChild(canvas);
+      }
+
+    } catch (error) {
+
+      output.textContent = "Error: " + error.message;
+
+    } finally {
+
+      try {
+        await shelter.purge();
+      } finally {
+        data.setBusy(false);
+      }
+
+    }
+  };
+
+} catch (error) {
+
+  status.textContent =
+    "No se pudo iniciar R. Recarga la página y comprueba tu conexión.";
+
+  output.textContent = String(error);
+
+}
+
