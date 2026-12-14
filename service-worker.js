@@ -1,6 +1,6 @@
-const CACHE='lab-economia-shell-v54';
+const CACHE='lab-economia-shell-v55';
 const ROOT=new URL('./',self.location.href);
-const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','estilos.css?v=54','pwa.js?v=54','experiencia.js?v=54','centro.js?v=54','catalogo.json','motor.js?v=54','academico.js?v=54','ejercicios.js','guiado.js?v=54','datos.js?v=54','interpretacion.js','estadistica.js?v=40','transversal.js?v=40','series.js?v=40','panel.js?v=40','ejemplo_transversal.csv','ejemplo_series.csv','ejemplo_panel.csv'];
+const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','estilos.css?v=55','pwa.js?v=55','experiencia.js?v=55','centro.js?v=55','aprendizaje.js?v=55','catalogo.json','motor.js?v=55','academico.js?v=55','ejercicios.js','guiado.js?v=55','datos.js?v=55','interpretacion.js','estadistica.js?v=40','transversal.js?v=40','series.js?v=40','panel.js?v=40','ejemplo_transversal.csv','ejemplo_series.csv','ejemplo_panel.csv'];
 const URLS=FILES.map(f=>new URL(f,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(URLS.map(url=>new Request(url,{cache:'reload'})));})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('lab-economia-shell-')&&name!==CACHE)await caches.delete(name);await self.clients.claim();})()));
