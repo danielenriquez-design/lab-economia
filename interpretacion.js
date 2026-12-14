@@ -1,6 +1,8 @@
 export const helpers = `
 lab_prueba <- function(nombre, p, h0) {
-  cat("\\n", nombre, "\\nH0:", h0, "\\np =", format.pval(p), "\\n")
+  cat("\\n", nombre, "\\np =", format.pval(p), "\\n")
+  if (!isTRUE(lab_ayuda)) return(invisible(p))
+  cat("H0:", h0, "\\n")
   if (length(p)!=1 || !is.finite(p)) cat("No evaluable\\n") else
     cat(if (p < alpha) "Se rechaza H0" else "No se rechaza H0 (no demuestra que sea verdadera)", "\\n")
 }

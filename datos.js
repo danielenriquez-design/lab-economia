@@ -51,6 +51,7 @@ export function setupData({webR,shelter,guide,run,code}) {
       const errors = result.output.filter(x=>x.type==="error");
       if(errors.length) throw new Error(errors.map(x=>x.data?.message || String(x.data)).join(" "));
       imported = true;
+      window.labLastRun=null; window.labAnalysis=null; window.labActivityKey=null;
       guide.setColumns((await webR.evalRString('paste(names(base), collapse="\\037")')).split("\x1f"));
       dataMessage.textContent = result.output.map(x=>typeof x.data==="string"?x.data:x.data?.message || "").join(" ");
       const rows = XLSX.utils.sheet_to_json(ws,{header:1,defval:"",blankrows:false,range:{s:range.s,e:{r:Math.min(range.s.r+10,range.e.r),c:range.e.c}}});
@@ -62,5 +63,5 @@ export function setupData({webR,shelter,guide,run,code}) {
   };
   inspectData.onclick = () => { code.value = "dim(base)\nnames(base)\nhead(base)\nsummary(base)"; run.click(); };
 
-return {setBusy(v){busy=v;controls();}};
+return {setBusy(v){busy=v;controls();},isBusy(){return busy;},async importCsv(csv){if(busy)throw Error('Espera a que termine el proceso actual.');await readSource(()=>Promise.resolve(new TextEncoder().encode(csv).buffer));if(!workbook)throw Error(dataMessage.textContent);await loadData.onclick();if(dataMessage.textContent.startsWith('Error:'))throw Error(dataMessage.textContent);}};
 }
