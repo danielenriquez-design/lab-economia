@@ -1,3 +1,6 @@
+ECONOMETRICS LAB 360 — 5.4
+Cambio visual: tarjetas con iconos, sin números en inicio; ruta de análisis numerada conservada. Actualiza desde la PWA después de publicar.
+
 ECONOMETRICS LAB 360 — 5.3
 Instalación: extraer el ZIP, subir todos los archivos a la raíz del repositorio lab-economia, confirmar cambios y aplicar actualización desde la PWA. No desinstalar ni borrar datos del sitio.
 

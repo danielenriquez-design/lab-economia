@@ -128,3 +128,18 @@ header{padding:18px 12px}header .brand-icon{width:52px;height:52px}header p{marg
 
 /* 5.3 centro de aprendizaje */
 .homebar{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:6px 12px}.homebar button{width:auto;margin:0;padding:10px 18px}.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.homegrid button{text-align:left;min-height:105px;background:#102b49;margin:0;border-radius:14px;padding:14px}.homegrid b{display:block;color:#f79424;font-size:19px}.homegrid small{display:block;color:white;margin-top:9px;font-size:13px}.catalog-card{border:1px solid #d5e0ec;border-left:5px solid #f79424;border-radius:12px;padding:14px;margin:10px 0}.catalog-card h3{margin:0;color:#102b49}.catalog-card p{margin:7px 0}.catalog-card video{width:100%;max-height:340px;background:#102b49}.catalog-card button{min-height:44px}.homebar span{font-size:12px;color:#475569} @media(max-width:480px){.homegrid b{font-size:17px}.homegrid button{padding:12px}header .pwa-controls{margin-top:6px}}
+
+/* 5.4: inicio visual, sin numeración */
+.homegrid{gap:12px; margin:18px 0;}
+.homegrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;min-height:154px;padding:18px 9px;background:#234563;border:1px solid #315575;border-radius:17px;box-shadow:0 3px 8px #102b4918;transition:transform .16s ease,background .16s ease,box-shadow .16s ease;}
+.homegrid button svg{width:39px;height:39px;color:#f79424;flex:none;}
+.homegrid b{font-size:clamp(16px,3.2vw,21px);color:#fff;line-height:1.2;}
+.homegrid small{font-size:13px;color:#e2eaf3;margin:0;line-height:1.35;}
+.homegrid button:active,.home-tools button:active{transform:scale(.97);background:#102b49;}
+@media(hover:hover){.homegrid button:hover{background:#2b5070;box-shadow:0 5px 12px #102b492b;}}
+.home-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.home-tools button.secondary{display:flex;align-items:center;justify-content:center;gap:8px;background:#e4edf7;color:#102b49;border:1px solid #cbd9e7;border-radius:12px;margin:0;padding:12px 7px;font-size:14px;min-height:58px;transition:transform .16s ease;}
+.home-tools button svg{width:23px;height:23px;flex:none;color:#a45100;}
+.home-tools button.secondary:active{background:#d2e1ef;}
+@media(max-width:480px){.homegrid button{min-height:140px;padding:15px 8px;}.home-tools button.secondary{flex-direction:column;font-size:12px;gap:5px;min-height:72px;}.homegrid small{font-size:12px;}}
+@media(prefers-reduced-motion:reduce){.homegrid button,.home-tools button{transition:none;transform:none!important;}}
