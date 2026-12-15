@@ -1,0 +1,1 @@
+Versión 5.6: primera microlección con narración Clipchamp integrada. Las otras once conservan texto y desafío; sin audio independiente. Subir archivos a la raíz, conservar datos locales. Video bajo demanda con internet.

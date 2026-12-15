@@ -161,7 +161,7 @@
     {
       "title": "Variables dependientes e independientes",
       "description": "Identifica Y y X antes de estimar un modelo.",
-      "file": "micro-variables.mp4",
+      "file": "micro-variables-voz.mp4",
       "caption": "La variable Y es el resultado que queremos explicar. Las variables X son los factores explicativos. En una regresión de ventas, Y son las ventas y X pueden ser precio y publicidad. Una relación estadística no demuestra causalidad."
     }
   ]

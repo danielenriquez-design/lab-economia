@@ -1,7 +1,7 @@
-import {setupAcademic} from "./academico.js?v=55";
+import {setupAcademic} from "./academico.js?v=56";
 import {examples} from "./ejercicios.js";
-import {setupGuide} from "./guiado.js?v=55";
-import {setupData} from "./datos.js?v=55";
+import {setupGuide} from "./guiado.js?v=56";
+import {setupData} from "./datos.js?v=56";
 
 
 export function showPage(page){document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tab===page)));window.dispatchEvent(new CustomEvent('lab-page',{detail:page}));}
