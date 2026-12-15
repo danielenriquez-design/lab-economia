@@ -1,0 +1,3 @@
+ECONOMETRICS LAB 360 5.7
+Subir todos los archivos extraídos a la raíz del repositorio. No subir el ZIP.
+Currículo: curriculo.json es el catálogo remoto, curriculo-base.js el respaldo integrado. Conservar IDs de temas al editar. Un tema disponible requiere explanation y quiz (question, options, correct: índice desde cero, feedback). video opcional: ruta MP4 relativa; simulator: linear. El catálogo se consulta al abrir, volver al primer plano o recuperar conexión. Los temas sin contenido aparecen En preparación. No hay autenticación ni progreso centralizado.
