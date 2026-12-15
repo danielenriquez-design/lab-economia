@@ -1,10 +1,10 @@
-import {setupAcademic} from "./academico.js?v=57";
+import {setupAcademic} from "./academico.js?v=59";
 import {examples} from "./ejercicios.js";
-import {setupGuide} from "./guiado.js?v=57";
-import {setupData} from "./datos.js?v=57";
+import {setupGuide} from "./guiado.js?v=59";
+import {setupData} from "./datos.js?v=59";
 
 
-export function showPage(page){document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tab===page)));window.dispatchEvent(new CustomEvent('lab-page',{detail:page}));}
+export function showPage(page){if(window.labBeforePage&&!window.labBeforePage(page))return;document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tab===page)));window.dispatchEvent(new CustomEvent('lab-page',{detail:page}));}
 document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>showPage(el.dataset.tab));
 window.labShowPage=showPage;
 const code = document.getElementById("code");
@@ -104,7 +104,7 @@ try {
       try {
         await shelter.purge();
       } finally {
-        data.setBusy(false);
+        data.setBusy(false);window.labRefreshRoute?.();
       }
 
     }

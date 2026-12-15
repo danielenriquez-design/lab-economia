@@ -1,0 +1,6 @@
+ECONOMETRICS LAB 360 — 5.8
+Sube todos los archivos descomprimidos a la raíz del repositorio.
+Aprender: selecciona una práctica, registra identificación, genera datos y comienza en paso 1.
+Analizar: datos propios y ruta libre.
+Se mantienen catálogo, currículo, video y progreso local.
+R y paquetes requieren conexión. Verificar en navegador y móvil tras publicar.

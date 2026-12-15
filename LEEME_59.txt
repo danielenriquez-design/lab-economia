@@ -1,0 +1,3 @@
+ECONOMETRICS LAB 360 — 5.9
+Subir los archivos y carpetas del ZIP a la raíz del repositorio lab-economia. Confirmar cambios y abrir la aplicación; pulsar Buscar actualización.
+Decidir sustituye Jugar. Diez herramientas de cálculo local, con casos ilustrativos o entradas propias, interpretación, gráficos de barras y portafolio local. Informes de Decidir en TXT; los PDF del laboratorio anterior se conservan. Los datos no se envían a un servidor; el portafolio no se sincroniza entre dispositivos. Economía pública y desarrollo territorial están en preparación. Los modelos son simplificados, de fines educativos, sin datos externos ni garantía de viabilidad. Se conserva la versión 5.8 de prácticas guiadas y el currículo y video de 5.7.
