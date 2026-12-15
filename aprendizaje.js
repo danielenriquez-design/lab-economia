@@ -4,7 +4,7 @@ const key='econometrics-curriculum-v57', progressKey='econometrics-topic-progres
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const valid=c=>c?.version===1&&Array.isArray(c.areas)&&c.areas.length>0&&c.areas.every(a=>typeof a.id==='string'&&typeof a.title==='string'&&Array.isArray(a.units)&&a.units.every(u=>typeof u.id==='string'&&typeof u.title==='string'&&Array.isArray(u.topics)&&u.topics.every(t=>typeof t.id==='string'&&typeof t.title==='string'&&(!t.quiz||(typeof t.quiz.question==='string'&&Array.isArray(t.quiz.options)&&Number.isInteger(t.quiz.correct)&&t.quiz.correct>=0&&t.quiz.correct<t.quiz.options.length)))));
-let c=read(key,window.labCurriculumBase);if(!valid(c))c=window.labCurriculumBase;
+let c=read(key,window.labCurriculumBase);if(!valid(c))c=window.labCurriculumBase;else for(const a of window.labCurriculumBase.areas)if(!c.areas.some(x=>x.id===a.id))c.areas.push(a);
 let done=new Set(read(progressKey,[]));const legacy=read('econometrics-lessons-v55',[]);if(Array.isArray(legacy))for(const a of c.areas)for(const u of a.units)for(const t of u.topics)if(t.explanation&&legacy.includes(t.title))done.add(t.id);write(progressKey,[...done]);
 let areaId=null,unitId=null,topicId=null,query='',syncing=false,status='Catálogo local disponible';
 const all=()=>c.areas.flatMap(a=>a.units.flatMap(u=>u.topics));const available=t=>typeof t.explanation==='string'&&!!t.quiz;

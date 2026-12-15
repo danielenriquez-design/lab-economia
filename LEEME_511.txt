@@ -1,0 +1,7 @@
+ECONOMETRICS LAB 360 v5.11
+Subir todos los archivos del ZIP a la raíz del repositorio y confirmar cambios.
+Analizar: Microeconomía, Macroeconomía y laboratorio R. Se conservan módulos 5.10.
+Microeconomía: 6 simuladores adicionales (equilibrio, 3 elasticidades arco, Cobb-Douglas y costos). Supuestos ilustrativos, no modelos causales.
+Macroeconomía: consulta pública de ocho indicadores del Banco Mundial; hasta cinco códigos ISO3, intervalo anual, gráfico, tabla y CSV. Requiere conexión; API no comprobada en vivo.
+Asistente IA: prepara y copia una consulta editable, abre ChatGPT externo; sin API ni envío automático. No sustituye la validación académica. Oculto en pantallas de evaluación conocidas.
+Currículo: 12 áreas, 49 unidades, 226 temas. Los nuevos temas son planificación; no videos nuevos. Para incorporar un video, publicar MP4 con audio integrado y actualizar el tema correspondiente en curriculo.json (video, explanation, quiz); conservar IDs. El catálogo se obtiene en línea. No se incluyen datos CASO TORO.

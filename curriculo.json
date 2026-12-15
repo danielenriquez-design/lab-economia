@@ -1189,6 +1189,459 @@
           ]
         }
       ]
+    },
+    {
+      "id": "finanzas",
+      "title": "Finanzas empresariales",
+      "icon": "calc",
+      "units": [
+        {
+          "id": "finanzas-u1",
+          "title": "Estados financieros",
+          "topics": [
+            {
+              "id": "finanzas-u1-t1",
+              "title": "Estado de situación financiera",
+              "level": "Básico"
+            },
+            {
+              "id": "finanzas-u1-t2",
+              "title": "Estado de resultados",
+              "level": "Básico"
+            },
+            {
+              "id": "finanzas-u1-t3",
+              "title": "Flujo de efectivo",
+              "level": "Básico"
+            },
+            {
+              "id": "finanzas-u1-t4",
+              "title": "Validación de cuentas y períodos",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "finanzas-u2",
+          "title": "Indicadores financieros",
+          "topics": [
+            {
+              "id": "finanzas-u2-t1",
+              "title": "Liquidez y capital de trabajo",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u2-t2",
+              "title": "Rotación de inventarios y cartera",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u2-t3",
+              "title": "Ciclo de conversión de efectivo",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u2-t4",
+              "title": "Endeudamiento y cobertura",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u2-t5",
+              "title": "ROA, ROE y ROI",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u2-t6",
+              "title": "Margen bruto, operativo y neto",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u2-t7",
+              "title": "EBITDA y ROIC",
+              "level": "Intermedio"
+            }
+          ]
+        },
+        {
+          "id": "finanzas-u3",
+          "title": "Evaluación de inversiones",
+          "topics": [
+            {
+              "id": "finanzas-u3-t1",
+              "title": "Valor temporal del dinero",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u3-t2",
+              "title": "VAN",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u3-t3",
+              "title": "TIR",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u3-t4",
+              "title": "Período de recuperación",
+              "level": "Intermedio"
+            },
+            {
+              "id": "finanzas-u3-t5",
+              "title": "Escenarios y sensibilidad",
+              "level": "Intermedio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "emprendimiento",
+      "title": "Economía y emprendimiento",
+      "icon": "bars",
+      "units": [
+        {
+          "id": "emprendimiento-u1",
+          "title": "Costos y operación",
+          "topics": [
+            {
+              "id": "emprendimiento-u1-t1",
+              "title": "Costos fijos y variables",
+              "level": "Básico"
+            },
+            {
+              "id": "emprendimiento-u1-t2",
+              "title": "Costo unitario",
+              "level": "Básico"
+            },
+            {
+              "id": "emprendimiento-u1-t3",
+              "title": "Margen de contribución",
+              "level": "Básico"
+            },
+            {
+              "id": "emprendimiento-u1-t4",
+              "title": "Punto de equilibrio",
+              "level": "Básico"
+            },
+            {
+              "id": "emprendimiento-u1-t5",
+              "title": "Productividad",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "emprendimiento-u2",
+          "title": "Mercados y estrategia",
+          "topics": [
+            {
+              "id": "emprendimiento-u2-t1",
+              "title": "Demanda y elasticidad",
+              "level": "Intermedio"
+            },
+            {
+              "id": "emprendimiento-u2-t2",
+              "title": "Fijación de precios",
+              "level": "Intermedio"
+            },
+            {
+              "id": "emprendimiento-u2-t3",
+              "title": "Investigación de mercados",
+              "level": "Intermedio"
+            },
+            {
+              "id": "emprendimiento-u2-t4",
+              "title": "Publicidad y ventas",
+              "level": "Intermedio"
+            }
+          ]
+        },
+        {
+          "id": "emprendimiento-u3",
+          "title": "Viabilidad empresarial",
+          "topics": [
+            {
+              "id": "emprendimiento-u3-t1",
+              "title": "Inversión inicial y capital de trabajo",
+              "level": "Intermedio"
+            },
+            {
+              "id": "emprendimiento-u3-t2",
+              "title": "Proyección de ventas",
+              "level": "Intermedio"
+            },
+            {
+              "id": "emprendimiento-u3-t3",
+              "title": "Rentabilidad y riesgos",
+              "level": "Intermedio"
+            },
+            {
+              "id": "emprendimiento-u3-t4",
+              "title": "Evaluación comparativa de negocios",
+              "level": "Intermedio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "micro",
+      "title": "Microeconomía",
+      "icon": "chart",
+      "units": [
+        {
+          "id": "micro-u1",
+          "title": "Consumidor",
+          "topics": [
+            {
+              "id": "micro-u1-t1",
+              "title": "Restricción presupuestaria",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u1-t2",
+              "title": "Preferencias y utilidad",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u1-t3",
+              "title": "Equilibrio del consumidor",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "micro-u2",
+          "title": "Mercados",
+          "topics": [
+            {
+              "id": "micro-u2-t1",
+              "title": "Oferta y demanda",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u2-t2",
+              "title": "Equilibrio de mercado",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u2-t3",
+              "title": "Elasticidad precio",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u2-t4",
+              "title": "Elasticidad ingreso",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u2-t5",
+              "title": "Elasticidad cruzada",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u2-t6",
+              "title": "Excedentes",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "micro-u3",
+          "title": "Producción",
+          "topics": [
+            {
+              "id": "micro-u3-t1",
+              "title": "Función Cobb-Douglas",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u3-t2",
+              "title": "Producto marginal",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u3-t3",
+              "title": "Rendimientos a escala",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u3-t4",
+              "title": "Costos marginales",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "micro-u4",
+          "title": "Estructuras de mercado",
+          "topics": [
+            {
+              "id": "micro-u4-t1",
+              "title": "Competencia perfecta",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u4-t2",
+              "title": "Monopolio",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u4-t3",
+              "title": "Oligopolio",
+              "level": "Básico"
+            },
+            {
+              "id": "micro-u4-t4",
+              "title": "Competencia monopolística",
+              "level": "Básico"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macro",
+      "title": "Macroeconomía",
+      "icon": "chart",
+      "units": [
+        {
+          "id": "macro-u1",
+          "title": "Cuentas nacionales",
+          "topics": [
+            {
+              "id": "macro-u1-t1",
+              "title": "PIB real y nominal",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u1-t2",
+              "title": "PIB per cápita",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u1-t3",
+              "title": "Crecimiento económico",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u1-t4",
+              "title": "Deflactor",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "macro-u2",
+          "title": "Precios y empleo",
+          "topics": [
+            {
+              "id": "macro-u2-t1",
+              "title": "Inflación",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u2-t2",
+              "title": "Poder adquisitivo",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u2-t3",
+              "title": "Desempleo",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u2-t4",
+              "title": "Informalidad",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "macro-u3",
+          "title": "Política económica",
+          "topics": [
+            {
+              "id": "macro-u3-t1",
+              "title": "Política fiscal",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u3-t2",
+              "title": "Deuda pública",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u3-t3",
+              "title": "Política monetaria",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u3-t4",
+              "title": "Dolarización",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "macro-u4",
+          "title": "Sector externo y desarrollo",
+          "topics": [
+            {
+              "id": "macro-u4-t1",
+              "title": "Balanza comercial",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u4-t2",
+              "title": "Tipo de cambio real",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u4-t3",
+              "title": "Pobreza",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u4-t4",
+              "title": "Desigualdad",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u4-t5",
+              "title": "Comparaciones regionales",
+              "level": "Básico"
+            }
+          ]
+        },
+        {
+          "id": "macro-u5",
+          "title": "Modelos",
+          "topics": [
+            {
+              "id": "macro-u5-t1",
+              "title": "Solow",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u5-t2",
+              "title": "Curva de Phillips",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u5-t3",
+              "title": "VAR y VECM",
+              "level": "Básico"
+            },
+            {
+              "id": "macro-u5-t4",
+              "title": "Pronósticos",
+              "level": "Básico"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

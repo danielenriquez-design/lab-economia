@@ -1,7 +1,7 @@
-import {setupAcademic} from "./academico.js?v=59";
+import {setupAcademic} from "./academico.js?v=511";
 import {examples} from "./ejercicios.js";
-import {setupGuide} from "./guiado.js?v=59";
-import {setupData} from "./datos.js?v=59";
+import {setupGuide} from "./guiado.js?v=511";
+import {setupData} from "./datos.js?v=511";
 
 
 export function showPage(page){if(window.labBeforePage&&!window.labBeforePage(page))return;document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);document.querySelectorAll('[data-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.tab===page)));window.dispatchEvent(new CustomEvent('lab-page',{detail:page}));}
@@ -58,6 +58,7 @@ try {
   const guide = setupGuide({webR,code, setBusy:v=>data.setBusy(v)});
   const data = setupData({webR,shelter,guide,run,code});
   setupAcademic({webR,guide,data,code,output,plots});
+  window.labImportBusinessCsv=async csv=>{window.labLeaveActivity?.(); await data.importCsv(csv);showPage("guiado");};
   run.onclick = async () => {
     const executedCode=code.value; window.labLastRun=null;
 

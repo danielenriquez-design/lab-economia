@@ -1,0 +1,18 @@
+ECONOMETRICS LAB 360 · 5.10 — Inteligencia económica
+
+PUBLICACIÓN
+Descomprime el ZIP y sube TODOS sus archivos, incluido service-worker.js, al directorio principal del repositorio GitHub. No subas el ZIP comprimido como único archivo. Confirma cambios, abre la aplicación y usa Buscar actualización / Aplicar actualización. No es necesario publicar 5.8 o 5.9 antes. No desinstales si deseas conservar el progreso local.
+
+NOVEDADES
+- Portada con Aprender y Analizar; progreso, área docente y biblioteca como accesos complementarios.
+- Analizar reúne el laboratorio R, diagnóstico empresarial y simuladores de decisiones/emprendimientos.
+- Se conservan prácticas, video aprobado y currículo anterior. Finanzas empresariales y Economía y emprendimiento aparecen como áreas de planificación (contenidos pendientes).
+- Los diez simuladores ahora utilizan gráficos SVG específicos, con ejes, valores, leyendas y exportación PNG; no requieren una biblioteca gráfica externa. El laboratorio R existente conserva sus propios gráficos.
+- Diagnóstico: archivos XLSX/XLS (SheetJS en navegador, requiere conexión a su CDN), CSV y JSON (lectura local). Límite 15 MB y 250.000 celdas. No se incluye el archivo CASO TORO ni sus cifras. Plantilla Excel vacía por actividad generada por SheetJS.
+- Selecciona el sector, la moneda y el período exacto; importa y confirma la correspondencia de las cuentas. Las coincidencias exactas únicas se sugieren; si falta alguna cuenta, usa el filtro para elegir su celda. En hojas con encabezados horizontales, indica la fila del período. No se agregan cuentas automáticamente ni se recalculan fórmulas Excel: se leen valores guardados.
+- Indicadores financieros con fórmulas, requisitos, advertencias, origen de valores, gráficos y escenarios derivados de cuentas importadas. Los no calculables no se sustituyen por ceros. El equilibrio requiere clasificación fija/variable y una mezcla de ventas estable. Sin comparación sectorial automática.
+- En una hoja histórica, selecciona fila de encabezados, reconoce variables, revisa sugerencias de modelos. La regresión exploratoria MCO exige diez pares completos como regla de software, no como garantía de inferencia. Puede enviar la misma hoja al laboratorio R, sin subir el archivo otra vez. No se estima automáticamente ARIMA, panel o modelos causales en diagnóstico empresarial.
+- Informe financiero: CSV y vista de impresión del navegador para guardar PDF. No hay almacenamiento empresarial centralizado; el diagnóstico permanece en memoria de la sesión. Descarga resultados antes de cerrar. Los proyectos de decisiones anteriores conservan su portafolio local.
+
+VALIDACIÓN
+Sintaxis JavaScript revisada, navegación y diagnóstico CSV con datos ficticios comprobados en Chromium con pantalla móvil simulada; diez simuladores y sus gráficos verificados con datos de ejemplo. El acceso externo a SheetJS y WebR no estuvo disponible en este entorno; queda pendiente verificar carga Excel, ejecución completa de R, actualización PWA y guardado PDF en el sitio publicado. El módulo financiero es un prototipo, no una auditoría ni asesoría profesional.
